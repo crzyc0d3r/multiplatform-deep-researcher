@@ -1,0 +1,8 @@
+# Core / offline mode: the package itself needs only the Python standard library
+# (Python 3.10+). Nothing to install.
+#
+# Test tooling:
+pytest>=7
+
+# Real mode (CrewAI agents + Bright Data Web MCP + Ollama + Streamlit UI) is optional:
+#   pip install -r requirements-real.txt

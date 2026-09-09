@@ -1,0 +1,78 @@
+{
+  "_comment": "Synthetic search results for the offline backend. Every site, handle, person, number and quote is fictional. Results are ordered by 'usefulness' like a real SERP and deliberately include duplicates, landing pages and more than three hits per platform so the classifier has work to do.",
+  "topics": [
+    {
+      "id": "agentic-ai",
+      "keywords": ["agent", "agents", "agentic", "multi-agent", "multiagent", "crew", "crewai", "orchestration", "llm", "llms", "autonomous", "workflow", "workflows", "tool", "tools", "mcp", "pipeline", "pipelines", "production"],
+      "results": [
+        {"url": "https://www.example-engineering.blog/posts/multi-agent-systems-in-production", "title": "What we learned running multi-agent LLM systems in production", "snippet": "Twelve months of operating tool-using agents: orchestration patterns, failure modes, cost and evaluation."},
+        {"url": "https://www.youtube.com/watch?v=agnt0001", "title": "Multi-agent systems explained in 12 minutes", "snippet": "Planner, worker and critic agents, hand-offs, and when a single agent is enough."},
+        {"url": "https://www.linkedin.com/posts/mlplatform-lead_agentic-workflows-activity-7301000000000000001", "title": "Three agentic workflow patterns we shipped this quarter", "snippet": "Router, fan-out and reviewer loops - what worked and what we rolled back."},
+        {"url": "https://x.com/agentbuilder/status/1900000000000000001", "title": "Thread: what breaks first in agent pipelines", "snippet": "1/ We ran 40k agent runs last month. Here is what failed, in order."},
+        {"url": "https://www.instagram.com/p/AgntPost001/", "title": "Carousel: anatomy of an agent loop", "snippet": "Observe, plan, act, verify - the four boxes every agent diagram needs."},
+        {"url": "https://notes.buildersguild.dev/agent-orchestration-patterns", "title": "Four orchestration patterns for agent workflows", "snippet": "Sequential chains, routers, fan-out/fan-in and hierarchical crews compared on latency, cost and debuggability."},
+        {"url": "https://youtu.be/agnt0002", "title": "Building a research crew with tool calling (live demo)", "snippet": "A search agent, three specialists and a writer, wired together with typed outputs."},
+        {"url": "https://www.linkedin.com/pulse/agent-governance-checklist-northwind-labs", "title": "An agent governance checklist for regulated teams", "snippet": "Eleven controls before an autonomous workflow touches customer data."},
+        {"url": "https://twitter.com/opsnotes/status/1900000000000000002", "title": "Cost of tool-using agents: our numbers", "snippet": "Median run: 14 tool calls, 38k tokens, $0.11. The tail is the problem."},
+        {"url": "https://www.instagram.com/reel/AgntReel002/", "title": "Reel: 60-second demo of a research crew", "snippet": "From question to cited report in one minute."},
+        {"url": "https://www.quietsignal.io/articles/agent-evaluation-checklist", "title": "An evaluation checklist for agentic pipelines", "snippet": "Task success, tool precision, hallucinated citations and cost per solved task."},
+        {"url": "https://www.youtube.com/watch?v=agnt0003&feature=share", "title": "Why agent pipelines fail: five postmortems", "snippet": "Runaway loops, stale tool schemas, silent truncation, prompt drift and missing checkpoints."},
+        {"url": "https://www.linkedin.com/posts/dataplatform-team_mcp-tools-activity-7301000000000000002", "title": "Standardising tool access with MCP", "snippet": "One protocol for search, scraping and internal APIs cut our integration code by 60 percent."},
+        {"url": "https://x.com/agentbuilder/status/1900000000000000001/", "title": "Thread: what breaks first in agent pipelines", "snippet": "Duplicate of the thread above (trailing slash)."},
+        {"url": "https://x.com/quietsignal/status/1900000000000000003", "title": "We open-sourced our agent eval harness", "snippet": "120 tasks, tool-call traces, regression gates. Link in the thread."},
+        {"url": "https://instagram.com/p/AgntPost003/", "title": "Infographic: human-in-the-loop checkpoints", "snippet": "Where to put approval gates in an autonomous workflow."},
+        {"url": "https://www.example-engineering.blog/", "title": "Example Engineering Blog", "snippet": "Landing page - should be dropped by the classifier."},
+        {"url": "https://research.hollowoak.org/reports/agent-cost-benchmarks-2026", "title": "Benchmarking the cost of tool-using agents", "snippet": "Fourth web article - exceeds the per-platform cap of three."},
+        {"url": "https://www.youtube.com/watch?v=agnt0004", "title": "Agent memory: state, checkpoints and replays", "snippet": "Fourth YouTube video - exceeds the per-platform cap of three."},
+        {"url": "https://www.example-engineering.blog/posts/multi-agent-systems-in-production?utm_source=x&utm_medium=social", "title": "What we learned running multi-agent LLM systems in production", "snippet": "Duplicate of the first article with tracking parameters."},
+        {"url": "https://www.instagram.com/", "title": "Instagram", "snippet": "Landing page - should be dropped by the classifier."}
+      ]
+    },
+    {
+      "id": "solid-state-batteries",
+      "keywords": ["battery", "batteries", "solid-state", "solid", "state", "ev", "evs", "electric", "vehicle", "vehicles", "lithium", "cell", "cells", "charging", "range", "electrolyte", "anode", "cathode", "energy", "density"],
+      "results": [
+        {"url": "https://www.gridwatch-review.com/articles/solid-state-batteries-2026-status", "title": "Solid-state batteries in 2026: what is real and what is still a lab result", "snippet": "Pilot lines, cycle life, cost per kWh and the honest timeline for electric vehicles."},
+        {"url": "https://www.youtube.com/watch?v=ssb00001", "title": "Solid-state vs lithium-ion: the honest comparison", "snippet": "Energy density, charging speed, cold-weather behaviour and safety, side by side."},
+        {"url": "https://www.linkedin.com/posts/cellworks-engineering_solid-state-pilot-line-activity-7302000000000000001", "title": "Our pilot line just passed 1,000 cycles", "snippet": "Sulfide electrolyte pouch cells at 92 percent capacity retention. Details inside."},
+        {"url": "https://x.com/gridstack_energy/status/1900000000000000011", "title": "Thread: why sulfide electrolytes are winning the solid-state race", "snippet": "Conductivity, manufacturability and the moisture problem, in eight posts."},
+        {"url": "https://www.instagram.com/p/SsbPost001/", "title": "Inside a solid-state battery dry room", "snippet": "Humidity below 1 percent, because sulfide electrolytes hate water."},
+        {"url": "https://notes.voltfield.org/solid-state-supply-chain", "title": "The solid-state supply chain problem nobody talks about", "snippet": "Lithium metal foil, sulfide precursors and the tooling gap between pilot and gigafactory."},
+        {"url": "https://www.youtube.com/watch?v=ssb00002", "title": "Teardown: a prototype solid-state pouch cell", "snippet": "Layer by layer, with a microscope, and what the stack pressure rig is for."},
+        {"url": "https://www.linkedin.com/pulse/solid-state-ev-timeline-reality-check-anode-analytics", "title": "Solid-state EV timelines: a reality check", "snippet": "Why 'production by 2027' usually means limited volumes in premium models."},
+        {"url": "https://twitter.com/cellworks_eng/status/1900000000000000012", "title": "Cycle-life chart from our latest solid-state batch", "snippet": "1,000 cycles, 92 percent retention, 1C charge. Chart attached."},
+        {"url": "https://www.instagram.com/reel/SsbReel002/", "title": "Reel: cold-start test at minus 20 degrees", "snippet": "A solid-state pack versus a lithium-ion pack on a frozen morning."},
+        {"url": "https://www.gridwatch-review.com/articles/solid-state-batteries-2026-status?utm_source=linkedin&utm_campaign=spring", "title": "Solid-state batteries in 2026: what is real and what is still a lab result", "snippet": "Duplicate of the first article with tracking parameters."},
+        {"url": "https://m.youtube.com/watch?v=ssb00003", "title": "Charging a solid-state pack in 10 minutes: what it takes", "snippet": "Cell chemistry, thermal limits and the charger side of the equation."},
+        {"url": "https://www.linkedin.com/posts/anode-analytics_battery-cost-curve-activity-7302000000000000002", "title": "Solid-state cost curve update", "snippet": "Our model now puts pilot-line cells at roughly 3x lithium-ion per kWh, down from 6x."},
+        {"url": "https://x.com/voltfield/status/1900000000000000013", "title": "Thread: the lithium metal foil bottleneck", "snippet": "Only a handful of suppliers can roll foil thin enough. That is the real constraint."},
+        {"url": "https://www.instagram.com/p/SsbPost003/", "title": "Infographic: the energy density ladder", "snippet": "From LFP to sulfide solid-state, in watt-hours per kilogram."},
+        {"url": "https://www.evroadmap.example/", "title": "EV Roadmap", "snippet": "Landing page - should be dropped by the classifier."},
+        {"url": "https://www.evroadmap.example/blog/what-solid-state-means-for-range", "title": "What solid-state means for EV range and charging", "snippet": "A 30 to 40 percent range gain at the same pack size is the realistic first-generation promise."},
+        {"url": "https://www.youtube.com/", "title": "YouTube", "snippet": "Landing page - should be dropped by the classifier."}
+      ]
+    },
+    {
+      "id": "four-day-week",
+      "keywords": ["four-day", "4-day", "four", "day", "week", "workweek", "work", "working", "hours", "remote", "hybrid", "productivity", "office", "burnout", "trial", "trials", "pilot", "schedule", "scheduling", "employees"],
+      "results": [
+        {"url": "https://www.worklab-notes.com/articles/four-day-week-trial-results", "title": "What 18 months of four-day week trials taught us", "snippet": "Output, retention, customer response times and the teams for which it did not work."},
+        {"url": "https://www.linkedin.com/posts/peoplefirst-hr_four-day-week-activity-7303000000000000001", "title": "We kept the four-day week. Here is what changed.", "snippet": "Attrition fell by a third, meetings by half, and Fridays became the quiet day for support."},
+        {"url": "https://www.youtube.com/watch?v=fdw00001", "title": "Four-day week: the productivity data", "snippet": "What the published trials measure, what they do not, and how to read the numbers."},
+        {"url": "https://x.com/worklab/status/1900000000000000021", "title": "Thread: what we measured during our four-day week trial", "snippet": "Output per person, overtime, sick days and customer satisfaction, before and after."},
+        {"url": "https://blog.calmops.example/scheduling-a-four-day-week", "title": "Scheduling a four-day week without breaking support coverage", "snippet": "Staggered days off, a shared rota and one rule about escalations."},
+        {"url": "https://www.linkedin.com/pulse/four-day-week-manager-playbook-peoplefirst", "title": "A manager's playbook for the four-day week", "snippet": "Meeting budgets, focus blocks and how to say no to a fifth day of work squeezed into four."},
+        {"url": "https://www.youtube.com/watch?v=fdw00002", "title": "We tried a four-day week for a year (honest review)", "snippet": "The good weeks, the crunch weeks and the compressed-hours trap."},
+        {"url": "https://twitter.com/calmops/status/1900000000000000022", "title": "Our support coverage rota for a four-day week", "snippet": "Two pods, alternating Fridays, no drop in first-response time."},
+        {"url": "https://www.worklab-notes.com/articles/four-day-week-faq", "title": "Four-day week FAQ: pay, hours, customers and legal questions", "snippet": "The questions every team asks before a trial, answered from the trial data."},
+        {"url": "https://www.linkedin.com/posts/calmops_support-rota-activity-7303000000000000002", "title": "The rota that made our four-day week work", "snippet": "A spreadsheet, two pods and a promise to customers."}
+      ]
+    }
+  ],
+  "fallback": [
+    {"url": "https://www.researchcraft.example/guides/evaluating-online-sources", "title": "How to evaluate online sources", "snippet": "Authority, currency, corroboration and the difference between a claim and evidence."},
+    {"url": "https://www.youtube.com/watch?v=fallb001", "title": "Research skills: triangulating sources", "snippet": "Why one source is an anecdote and three independent sources are a finding."},
+    {"url": "https://www.linkedin.com/pulse/desk-research-habits-researchcraft", "title": "Desk research habits that save hours", "snippet": "Search operators, note templates and a citation discipline."},
+    {"url": "https://notes.researchcraft.example/search-operators-cheatsheet", "title": "Search operators cheat sheet", "snippet": "site:, intitle:, quotes, minus and date filters, with examples."}
+  ]
+}

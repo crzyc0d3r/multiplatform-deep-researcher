@@ -1,0 +1,9 @@
+# Real mode: CrewAI flow + Bright Data Web MCP tools + Ollama response model + Streamlit UI.
+# Python 3.10+ and Node.js (for `npx @brightdata/mcp`) are also required.
+crewai>=0.100
+crewai-tools[mcp]>=0.69.0
+mcp>=1.13.1
+pydantic>=2
+python-dotenv>=1.1.1
+streamlit>=1.49.1
+ollama>=0.5.3

@@ -1,0 +1,269 @@
+{
+  "https://www.example-engineering.blog/posts/multi-agent-systems-in-production": {
+    "platform": "web",
+    "title": "What we learned running multi-agent LLM systems in production",
+    "file": "pages/multi-agent-systems-in-production.md",
+    "metadata": {"author": "Example Engineering", "date_published": "2026-05-12", "site": "example-engineering.blog", "reading_time_minutes": 7}
+  },
+  "https://notes.buildersguild.dev/agent-orchestration-patterns": {
+    "platform": "web",
+    "title": "Four orchestration patterns for agent workflows",
+    "file": "pages/agent-orchestration-patterns.md",
+    "metadata": {"author": "Builders Guild notes", "date_published": "2026-04-28", "site": "notes.buildersguild.dev", "reading_time_minutes": 6}
+  },
+  "https://www.quietsignal.io/articles/agent-evaluation-checklist": {
+    "platform": "web",
+    "title": "An evaluation checklist for agentic pipelines",
+    "file": "pages/agent-evaluation-checklist.md",
+    "metadata": {"author": "Quiet Signal", "date_published": "2026-06-03", "site": "quietsignal.io", "reading_time_minutes": 5}
+  },
+  "https://www.youtube.com/watch?v=agnt0001": {
+    "platform": "youtube",
+    "title": "Multi-agent systems explained in 12 minutes",
+    "text": "In this video we explain multi-agent systems from first principles. A multi-agent system splits a task between a planner agent, several worker agents and a critic agent that reviews the result. Hand-offs between agents are where most of the complexity lives, so we spend half the video on typed outputs and checkpoints. We also argue that a single agent with good tools is enough for most simple workflows, and that you should only add agents when a task has clearly separable roles. The demo builds a small research crew: one agent searches the web, three specialists read platform-specific sources, and a writer produces the final report with citations. Chapters: 0:00 why multiple agents, 2:10 planner-worker-critic, 5:30 hand-offs and schemas, 8:15 when one agent is enough, 10:00 demo.",
+    "metadata": {"youtuber": "Builders Guild", "date_posted": "2026-03-19", "views": 184230, "likes": 6120, "num_comments": 412, "duration": "12:04"}
+  },
+  "https://youtu.be/agnt0002": {
+    "platform": "youtube",
+    "title": "Building a research crew with tool calling (live demo)",
+    "text": "Live coding session: we build a research crew with tool calling in under an hour. The search agent uses a search engine tool and returns URLs grouped by platform, the specialist agents fetch each URL with a platform-specific scraping tool, and a writer agent turns the structured findings into a markdown report. Every agent returns a typed object, which is what makes the pipeline debuggable when something goes wrong. The most common question in chat was cost: the full run used about 60k tokens and eleven tool calls. We finish by adding a retry policy for tool failures and a cap of three URLs per platform to keep runs predictable.",
+    "metadata": {"youtuber": "Example Engineering", "date_posted": "2026-05-30", "views": 42110, "likes": 1980, "num_comments": 133, "duration": "54:21"}
+  },
+  "https://www.youtube.com/watch?v=agnt0003": {
+    "platform": "youtube",
+    "title": "Why agent pipelines fail: five postmortems",
+    "text": "Five postmortems from teams running agent pipelines in production. Postmortem one is the runaway loop: an agent kept calling the same tool because the stop condition depended on a field the tool never returned. Postmortem two is the stale tool schema, where a scraping tool changed its output format and the agent silently produced empty summaries for a week. Postmortem three is silent truncation of long web pages, which made the writer agent invent details to fill the gaps. Postmortem four is prompt drift after a model upgrade, and postmortem five is the missing checkpoint that turned a two-minute failure into a forty-minute rerun. The common fix across all five: typed outputs, explicit caps, and evaluation runs before every deployment.",
+    "metadata": {"youtuber": "Quiet Signal", "date_posted": "2026-06-11", "views": 97800, "likes": 4310, "num_comments": 287, "duration": "18:40"}
+  },
+  "https://www.linkedin.com/posts/mlplatform-lead_agentic-workflows-activity-7301000000000000001": {
+    "platform": "linkedin",
+    "title": "Three agentic workflow patterns we shipped this quarter",
+    "text": "Three agentic workflow patterns we shipped this quarter, and one we rolled back. The router pattern sends each request to a specialist agent and cut our median latency by 35 percent. The fan-out pattern runs platform specialists in parallel and then merges their structured outputs; it is the backbone of our research assistant. The reviewer loop adds a critic agent that checks citations before anything reaches a user, which removed almost all hallucinated links. We rolled back a fully autonomous planner because it doubled cost without improving task success. Lesson: start with the simplest orchestration that fits the task and add agents only when the metrics ask for them.",
+    "metadata": {"user_id": "mlplatform-lead", "date_posted": "2026-04-09", "num_likes": 1840, "num_comments": 96}
+  },
+  "https://www.linkedin.com/pulse/agent-governance-checklist-northwind-labs": {
+    "platform": "linkedin",
+    "title": "An agent governance checklist for regulated teams",
+    "text": "Before an autonomous workflow touches customer data, we ask eleven questions. Does every tool call leave an audit record with inputs and outputs? Can a human approve or reject high-impact actions before they run? Is there a hard cap on tool calls, tokens and wall-clock time per run? Are the agent's outputs validated against a schema rather than parsed from free text? Is there an evaluation set that runs before each deployment, and does it include adversarial inputs? We also require a documented fallback that produces a degraded but honest result when a tool or model is unavailable. Teams that answer yes to all eleven questions have had no production incidents involving agents in the last two quarters.",
+    "metadata": {"user_id": "northwind-labs", "date_posted": "2026-05-21", "num_likes": 927, "num_comments": 41}
+  },
+  "https://www.linkedin.com/posts/dataplatform-team_mcp-tools-activity-7301000000000000002": {
+    "platform": "linkedin",
+    "title": "Standardising tool access with MCP",
+    "text": "We moved all of our agent tools behind the Model Context Protocol this quarter. Search, web scraping and three internal APIs now share one protocol, one authentication path and one audit log. Integration code shrank by roughly 60 percent, and adding a new platform tool takes an afternoon instead of a sprint. The unexpected win was testing: because every tool has a declared schema, we can run the whole agent pipeline against recorded tool responses without any network access. Our advice is to keep tools narrow, return structured data, and let the agent prompt do the reasoning.",
+    "metadata": {"user_id": "dataplatform-team", "date_posted": "2026-06-02", "num_likes": 1215, "num_comments": 58}
+  },
+  "https://x.com/agentbuilder/status/1900000000000000001": {
+    "platform": "x",
+    "title": "Thread: what breaks first in agent pipelines",
+    "text": "1/ We ran 40k agent runs last month. Here is what failed, in order. 2/ Tool timeouts were the top failure at 4.1 percent of runs, almost all from slow web scraping. 3/ Schema violations came second at 2.3 percent; the fix was typed outputs plus one retry with the validation error in the prompt. 4/ Runaway loops were rare at 0.4 percent but expensive, so every agent now has a hard cap of 25 tool calls. 5/ Hallucinated citations dropped to near zero once a reviewer agent checked every link. 6/ Overall task success went from 71 percent to 89 percent after these changes, at 12 percent lower cost.",
+    "metadata": {"user_posted": "@agentbuilder", "date_posted": "2026-06-08", "likes": 3120, "reposts": 640, "views": 210400}
+  },
+  "https://twitter.com/opsnotes/status/1900000000000000002": {
+    "platform": "x",
+    "title": "Cost of tool-using agents: our numbers",
+    "text": "Cost of tool-using agents, real numbers from our production pipeline. The median run makes 14 tool calls, consumes 38k tokens and costs about 11 cents. The 95th percentile run costs 9 times more because of retries on slow scraping tools. Caching search results for an hour cut total spend by 22 percent. Running the final writing step on a local model cut it by another 30 percent with no measurable quality loss on our evaluation set.",
+    "metadata": {"user_posted": "@opsnotes", "date_posted": "2026-05-27", "likes": 1470, "reposts": 310, "views": 98200}
+  },
+  "https://x.com/quietsignal/status/1900000000000000003": {
+    "platform": "x",
+    "title": "We open-sourced our agent eval harness",
+    "text": "We open-sourced our agent evaluation harness today. It contains 120 tasks with expected outcomes, full tool-call traces and a regression gate that blocks deployments when task success drops by more than two points. The harness replays recorded tool responses, so an evaluation run costs nothing and finishes in minutes. Most teams that tried it found at least one silent failure in their agent pipeline within the first day.",
+    "metadata": {"user_posted": "@quietsignal", "date_posted": "2026-06-15", "likes": 2210, "reposts": 890, "views": 143000}
+  },
+  "https://www.instagram.com/p/AgntPost001": {
+    "platform": "instagram",
+    "title": "Carousel: anatomy of an agent loop",
+    "text": "Anatomy of an agent loop, in four slides. Observe: the agent reads the task and the tool results so far. Plan: it decides which tool to call next and why. Act: it calls exactly one tool with typed arguments. Verify: it checks the result against the goal before looping again. Most production failures happen when the verify step is missing, so we draw it in a different colour. Save this carousel for your next architecture review.",
+    "metadata": {"user_posted": "@buildwithagents", "date_posted": "2026-04-14", "likes": 4210, "num_comments": 118, "post_type": "carousel", "hashtags": ["agents", "llm", "aiengineering"]}
+  },
+  "https://www.instagram.com/reel/AgntReel002": {
+    "platform": "instagram",
+    "title": "Reel: 60-second demo of a research crew",
+    "text": "Sixty seconds from a question to a cited research report. The search agent finds public posts and articles across five platforms, three specialist agents read them with platform-specific tools, and the writer agent produces a report with an executive summary and numbered sources. Everything runs locally except the search and scraping tools. Full tutorial link in bio.",
+    "metadata": {"user_posted": "@example.engineering", "date_posted": "2026-06-01", "likes": 9870, "num_comments": 230, "post_type": "reel", "hashtags": ["deepresearch", "agents", "opensource"]}
+  },
+  "https://instagram.com/p/AgntPost003": {
+    "platform": "instagram",
+    "title": "Infographic: human-in-the-loop checkpoints",
+    "text": "Where to put human approval gates in an autonomous workflow. Gate one sits before any action that spends money or sends a message. Gate two sits after the research stage so a person can drop irrelevant sources before the report is written. Gate three is a final review of the report with every citation clickable. Teams that add these three gates report far fewer embarrassing outputs and only a few minutes of extra review time per run.",
+    "metadata": {"user_posted": "@northwindlabs", "date_posted": "2026-05-19", "likes": 2680, "num_comments": 74, "post_type": "image", "hashtags": ["aigovernance", "agents"]}
+  },
+
+  "https://www.gridwatch-review.com/articles/solid-state-batteries-2026-status": {
+    "platform": "web",
+    "title": "Solid-state batteries in 2026: what is real and what is still a lab result",
+    "file": "pages/solid-state-batteries-2026-status.md",
+    "metadata": {"author": "GridWatch Review", "date_published": "2026-04-22", "site": "gridwatch-review.com", "reading_time_minutes": 8}
+  },
+  "https://notes.voltfield.org/solid-state-supply-chain": {
+    "platform": "web",
+    "title": "The solid-state supply chain problem nobody talks about",
+    "file": "pages/solid-state-supply-chain.md",
+    "metadata": {"author": "Voltfield notes", "date_published": "2026-05-06", "site": "notes.voltfield.org", "reading_time_minutes": 6}
+  },
+  "https://www.evroadmap.example/blog/what-solid-state-means-for-range": {
+    "platform": "web",
+    "title": "What solid-state means for EV range and charging",
+    "file": "pages/what-solid-state-means-for-range.md",
+    "metadata": {"author": "EV Roadmap", "date_published": "2026-03-30", "site": "evroadmap.example", "reading_time_minutes": 5}
+  },
+  "https://www.youtube.com/watch?v=ssb00001": {
+    "platform": "youtube",
+    "title": "Solid-state vs lithium-ion: the honest comparison",
+    "text": "Solid-state batteries replace the liquid electrolyte of a lithium-ion cell with a solid one, which allows a lithium metal anode and a higher energy density. In this comparison we look at four things that matter to an electric vehicle: energy density, charging speed, cold-weather behaviour and safety. Prototype solid-state cells reach 400 to 450 watt-hours per kilogram against 250 to 300 for the best lithium-ion cells today. Charging from 10 to 80 percent in about ten minutes has been demonstrated in the lab, but it needs high stack pressure and careful thermal control. In cold weather the solid electrolyte conducts worse, so packs need heating before a fast charge. Safety improves because there is no flammable liquid, though sulfide electrolytes release hydrogen sulfide if they get wet. Our verdict: real, impressive, and still two to four years away from volume production.",
+    "metadata": {"youtuber": "GridWatch Review", "date_posted": "2026-02-27", "views": 512300, "likes": 18400, "num_comments": 1930, "duration": "16:12"}
+  },
+  "https://www.youtube.com/watch?v=ssb00002": {
+    "platform": "youtube",
+    "title": "Teardown: a prototype solid-state pouch cell",
+    "text": "We take apart a prototype solid-state pouch cell layer by layer. The cathode looks familiar, a nickel-rich layered oxide, but the separator is a thin sulfide electrolyte sheet instead of a polymer soaked in liquid. The anode is lithium metal foil about 20 micrometres thick, which is where most of the energy density gain comes from. The cell only works under stack pressure, so the test rig clamps it between two plates at several megapascals; that pressure requirement is one of the biggest packaging challenges for electric vehicles. Under the microscope we can see the interface where dendrites would form if the pressure or the charging current were wrong. Everything in this teardown was done in a glove box because the electrolyte degrades in humid air.",
+    "metadata": {"youtuber": "Voltfield", "date_posted": "2026-05-14", "views": 138900, "likes": 7210, "num_comments": 640, "duration": "21:05"}
+  },
+  "https://m.youtube.com/watch?v=ssb00003": {
+    "platform": "youtube",
+    "title": "Charging a solid-state pack in 10 minutes: what it takes",
+    "text": "Ten-minute charging is the headline promise of solid-state batteries, so we look at what it actually takes. On the cell side, the solid electrolyte must conduct lithium ions fast enough at the operating temperature, which is why most fast-charge demonstrations run the pack warm. On the pack side, a 10 to 80 percent charge in ten minutes for a 90 kilowatt-hour pack means a charger delivering roughly 400 kilowatts continuously, with cooling to match. Very few public chargers can do that today, so the first solid-state vehicles will mostly charge at the same speed as current cars. The realistic near-term gain is range rather than charging time, with charging speed improving as the charging network catches up.",
+    "metadata": {"youtuber": "EV Roadmap", "date_posted": "2026-06-05", "views": 76400, "likes": 3320, "num_comments": 402, "duration": "11:47"}
+  },
+  "https://www.linkedin.com/posts/cellworks-engineering_solid-state-pilot-line-activity-7302000000000000001": {
+    "platform": "linkedin",
+    "title": "Our pilot line just passed 1,000 cycles",
+    "text": "Our solid-state pilot line just passed 1,000 full cycles on a batch of sulfide electrolyte pouch cells with 92 percent capacity retention. That is the milestone automotive customers asked for before they would start pack-level testing. The cells charge at 1C at room temperature and retain most of their capacity at minus 10 degrees, which was the weak spot in our earlier batches. Yield on the pilot line is now above 80 percent, up from 55 percent a year ago, mainly thanks to better humidity control in the dry room. Next step: 5,000 cells for a customer validation programme in the autumn.",
+    "metadata": {"user_id": "cellworks-engineering", "date_posted": "2026-05-08", "num_likes": 2960, "num_comments": 184}
+  },
+  "https://www.linkedin.com/pulse/solid-state-ev-timeline-reality-check-anode-analytics": {
+    "platform": "linkedin",
+    "title": "Solid-state EV timelines: a reality check",
+    "text": "Every quarter another solid-state battery timeline promises production vehicles by 2027 or 2028. Read the footnotes: in most cases that means limited volumes in premium models, with the mass market following two to three years later. The gating items are not the cell chemistry, which several companies have demonstrated, but yield, cost per kilowatt-hour and the supply of lithium metal foil. Our model puts pilot-line solid-state cells at roughly three times the cost of lithium-ion per kilowatt-hour today, down from six times in 2024. Cost parity is plausible around the end of the decade if yields keep improving at the current pace. Plan for solid-state as a premium option first, not a replacement for lithium-ion.",
+    "metadata": {"user_id": "anode-analytics", "date_posted": "2026-04-30", "num_likes": 1530, "num_comments": 77}
+  },
+  "https://www.linkedin.com/posts/anode-analytics_battery-cost-curve-activity-7302000000000000002": {
+    "platform": "linkedin",
+    "title": "Solid-state cost curve update",
+    "text": "Solid-state cost curve update. Our model now puts pilot-line solid-state cells at roughly 3x lithium-ion per kilowatt-hour, down from 6x two years ago. Three drivers: pilot-line yields above 80 percent, cheaper sulfide precursors as a second supplier came online, and thinner lithium metal foil. The remaining gap is mostly volume, which means the cost curve depends on automotive orders rather than on more chemistry breakthroughs. Charts and assumptions in the comments.",
+    "metadata": {"user_id": "anode-analytics", "date_posted": "2026-06-10", "num_likes": 880, "num_comments": 39}
+  },
+  "https://x.com/gridstack_energy/status/1900000000000000011": {
+    "platform": "x",
+    "title": "Thread: why sulfide electrolytes are winning the solid-state race",
+    "text": "1/ Why sulfide electrolytes are winning the solid-state battery race, a short thread. 2/ Ionic conductivity: sulfides match liquid electrolytes at room temperature, oxides do not. 3/ Manufacturability: sulfides are soft enough to press into dense layers without sintering at high temperature. 4/ The catch is moisture; sulfides react with water and release hydrogen sulfide, so every step needs a dry room. 5/ Oxides are safer to handle but need ceramic processing that is hard to scale. 6/ Polymers are cheap but only conduct well when warm. 7/ Most announced pilot lines for electric vehicles are sulfide based, and that tells you where the money is. 8/ Watch dry-room capacity, not press releases.",
+    "metadata": {"user_posted": "@gridstack_energy", "date_posted": "2026-05-02", "likes": 2140, "reposts": 510, "views": 176300}
+  },
+  "https://twitter.com/cellworks_eng/status/1900000000000000012": {
+    "platform": "x",
+    "title": "Cycle-life chart from our latest solid-state batch",
+    "text": "Cycle-life chart from our latest solid-state batch: 1,000 cycles, 92 percent capacity retention, 1C charge and discharge at 25 degrees. The curve is flat after cycle 200, which is the signature of a stable lithium metal interface. Same cells at minus 10 degrees keep 85 percent of room-temperature capacity. Chart attached, methodology in the replies.",
+    "metadata": {"user_posted": "@cellworks_eng", "date_posted": "2026-05-09", "likes": 1290, "reposts": 260, "views": 88700}
+  },
+  "https://x.com/voltfield/status/1900000000000000013": {
+    "platform": "x",
+    "title": "Thread: the lithium metal foil bottleneck",
+    "text": "The real solid-state battery bottleneck is lithium metal foil. A solid-state cell needs foil around 20 micrometres thick, rolled without pinholes, handled in dry air. Only a handful of suppliers can do that at scale today, and their capacity is a small fraction of what one gigafactory would need. Cell makers are responding with anode-free designs that plate lithium in place, which removes the foil but makes the first cycles harder to control. Either way, watch foil capacity announcements; they are a better leading indicator than cell demos.",
+    "metadata": {"user_posted": "@voltfield", "date_posted": "2026-05-20", "likes": 1860, "reposts": 430, "views": 121500}
+  },
+  "https://www.instagram.com/p/SsbPost001": {
+    "platform": "instagram",
+    "title": "Inside a solid-state battery dry room",
+    "text": "Inside our solid-state battery dry room. Humidity stays below 1 percent relative because sulfide electrolytes react with water. Everyone wears full cover, the air is exchanged twenty times an hour, and the electrolyte sheets never leave a sealed bag until they reach the press. This room is the most expensive part of the pilot line and the reason yields improved from 55 to 80 percent this year.",
+    "metadata": {"user_posted": "@cellworks.eng", "date_posted": "2026-04-18", "likes": 3410, "num_comments": 95, "post_type": "image", "hashtags": ["solidstate", "batteries", "ev"]}
+  },
+  "https://www.instagram.com/reel/SsbReel002": {
+    "platform": "instagram",
+    "title": "Reel: cold-start test at minus 20 degrees",
+    "text": "Cold-start test at minus 20 degrees: a prototype solid-state pack versus a production lithium-ion pack on a frozen morning. The solid-state pack delivered 78 percent of its rated range, the lithium-ion pack 71 percent. Fast charging was the difference: the solid-state pack needed twelve minutes of preheating before it would accept a high current. Cold weather is still the area where solid-state needs the most work.",
+    "metadata": {"user_posted": "@evroadmap", "date_posted": "2026-01-25", "likes": 12400, "num_comments": 510, "post_type": "reel", "hashtags": ["ev", "solidstate", "winter"]}
+  },
+  "https://www.instagram.com/p/SsbPost003": {
+    "platform": "instagram",
+    "title": "Infographic: the energy density ladder",
+    "text": "The energy density ladder for electric vehicle batteries, in watt-hours per kilogram at the cell level. LFP sits around 160 to 200, high-nickel lithium-ion around 250 to 300, and prototype sulfide solid-state cells at 400 to 450. At the pack level the gap shrinks because solid-state cells need pressure plates and heating, but a 30 to 40 percent range gain at the same pack size is realistic for the first generation. Save this for the next time someone quotes a cell number as a pack number.",
+    "metadata": {"user_posted": "@gridwatch.review", "date_posted": "2026-03-11", "likes": 5630, "num_comments": 142, "post_type": "image", "hashtags": ["batteries", "energydensity", "ev"]}
+  },
+
+  "https://www.worklab-notes.com/articles/four-day-week-trial-results": {
+    "platform": "web",
+    "title": "What 18 months of four-day week trials taught us",
+    "file": "pages/four-day-week-trial-results.md",
+    "metadata": {"author": "WorkLab Notes", "date_published": "2026-05-15", "site": "worklab-notes.com", "reading_time_minutes": 7}
+  },
+  "https://blog.calmops.example/scheduling-a-four-day-week": {
+    "platform": "web",
+    "title": "Scheduling a four-day week without breaking support coverage",
+    "file": "pages/scheduling-a-four-day-week.md",
+    "metadata": {"author": "CalmOps", "date_published": "2026-04-02", "site": "blog.calmops.example", "reading_time_minutes": 5}
+  },
+  "https://www.worklab-notes.com/articles/four-day-week-faq": {
+    "platform": "web",
+    "title": "Four-day week FAQ: pay, hours, customers and legal questions",
+    "file": "pages/four-day-week-faq.md",
+    "metadata": {"author": "WorkLab Notes", "date_published": "2026-06-01", "site": "worklab-notes.com", "reading_time_minutes": 6}
+  },
+  "https://www.youtube.com/watch?v=fdw00001": {
+    "platform": "youtube",
+    "title": "Four-day week: the productivity data",
+    "text": "What does the published four-day week trial data actually show? Most trials report that output stayed flat or rose slightly while hours fell by about 20 percent, which means productivity per hour went up. The trials also report lower burnout scores, fewer sick days and much lower attrition, with several companies saying nobody left during the trial period. The caveats matter: participating companies volunteered, most were small, and the trials were short. Customer-facing teams were the hardest case and usually needed staggered days off rather than a common day. Our reading: the four-day week works well for knowledge work with clear outputs, and it needs real scheduling design for support and operations teams.",
+    "metadata": {"youtuber": "WorkLab Notes", "date_posted": "2026-03-05", "views": 203400, "likes": 8900, "num_comments": 1240, "duration": "14:32"}
+  },
+  "https://www.youtube.com/watch?v=fdw00002": {
+    "platform": "youtube",
+    "title": "We tried a four-day week for a year (honest review)",
+    "text": "An honest review of a year on a four-day week at a forty-person software company. The good weeks were very good: focused work, fewer meetings, and a Friday that felt like a real day off. The crunch weeks were the problem, because a release deadline does not care that the week is shorter, and a few people quietly worked Fridays anyway. The compressed-hours trap caught us in month three, when four ten-hour days made everyone more tired than five eight-hour days ever did; we switched to 32 hours and productivity recovered. After a year, attrition is down, hiring is easier, and output is roughly where it was. We are keeping it, with a rule that nobody works the fifth day without a manager's sign-off and a day off in return.",
+    "metadata": {"youtuber": "CalmOps", "date_posted": "2026-05-22", "views": 88700, "likes": 4120, "num_comments": 655, "duration": "19:08"}
+  },
+  "https://www.linkedin.com/posts/peoplefirst-hr_four-day-week-activity-7303000000000000001": {
+    "platform": "linkedin",
+    "title": "We kept the four-day week. Here is what changed.",
+    "text": "Eighteen months ago we started a four-day week trial. We just made it permanent, and here is what changed. Attrition fell by a third and our time-to-hire dropped because candidates ask about the schedule before they ask about salary. Meetings fell by half after we introduced a meeting budget per team. Output per person held steady on every metric we track, and customer response times did not move because support now runs on staggered Fridays. The honest downside: coordination with partners who work five days takes more planning, and a few senior people find it hard to switch off. We would not go back.",
+    "metadata": {"user_id": "peoplefirst-hr", "date_posted": "2026-04-16", "num_likes": 3480, "num_comments": 212}
+  },
+  "https://www.linkedin.com/pulse/four-day-week-manager-playbook-peoplefirst": {
+    "platform": "linkedin",
+    "title": "A manager's playbook for the four-day week",
+    "text": "A four-day week fails when managers try to squeeze five days of work into four. Our playbook has five rules. Give every team a weekly meeting budget and let them spend it however they like. Protect two focus blocks per day with no meetings and no chat expectations. Publish who is off on which day so nobody has to ask. Measure outputs, not hours, and say so in performance reviews. Finally, make it explicit that working the fifth day is the exception and needs to be paid back with a day off. Teams that followed the playbook kept their output flat; teams that ignored rule one saw meetings creep back within a month.",
+    "metadata": {"user_id": "peoplefirst-hr", "date_posted": "2026-05-28", "num_likes": 1960, "num_comments": 88}
+  },
+  "https://www.linkedin.com/posts/calmops_support-rota-activity-7303000000000000002": {
+    "platform": "linkedin",
+    "title": "The rota that made our four-day week work",
+    "text": "The rota that made our four-day week work for a support team with a response-time commitment. We split the team into two pods; pod A is off on Fridays and pod B on Mondays. Each pod handles escalations for the other on its day off through a shared queue with a one-hour target. First-response time stayed under 30 minutes for the whole trial, and the team says the guaranteed day off matters more than which day it is. The spreadsheet is simple; the promise to customers is the hard part.",
+    "metadata": {"user_id": "calmops", "date_posted": "2026-03-24", "num_likes": 740, "num_comments": 35}
+  },
+  "https://x.com/worklab/status/1900000000000000021": {
+    "platform": "x",
+    "title": "Thread: what we measured during our four-day week trial",
+    "text": "1/ What we measured during our six-month four-day week trial, before and after. 2/ Output per person: flat, within two percent. 3/ Overtime: down 40 percent, because the fifth day was where the overtime used to hide. 4/ Sick days: down 28 percent. 5/ Customer satisfaction: unchanged, with staggered days off in support. 6/ Attrition: zero during the trial, against a usual 12 percent a year. 7/ Cost: roughly neutral once we counted the hiring we no longer needed to do.",
+    "metadata": {"user_posted": "@worklab", "date_posted": "2026-05-16", "likes": 2760, "reposts": 720, "views": 164200}
+  },
+  "https://twitter.com/calmops/status/1900000000000000022": {
+    "platform": "x",
+    "title": "Our support coverage rota for a four-day week",
+    "text": "Our support coverage rota for a four-day week: two pods, alternating Fridays and Mondays off, shared escalation queue, one-hour target on the off day. First-response time did not move. The trick was agreeing the rota before the trial started, not after the first complaint.",
+    "metadata": {"user_posted": "@calmops", "date_posted": "2026-03-25", "likes": 610, "reposts": 120, "views": 41300}
+  },
+
+  "https://www.researchcraft.example/guides/evaluating-online-sources": {
+    "platform": "web",
+    "title": "How to evaluate online sources",
+    "file": "pages/evaluating-online-sources.md",
+    "metadata": {"author": "ResearchCraft", "date_published": "2026-02-10", "site": "researchcraft.example", "reading_time_minutes": 5}
+  },
+  "https://notes.researchcraft.example/search-operators-cheatsheet": {
+    "platform": "web",
+    "title": "Search operators cheat sheet",
+    "file": "pages/search-operators-cheatsheet.md",
+    "metadata": {"author": "ResearchCraft", "date_published": "2026-01-20", "site": "notes.researchcraft.example", "reading_time_minutes": 3}
+  },
+  "https://www.youtube.com/watch?v=fallb001": {
+    "platform": "youtube",
+    "title": "Research skills: triangulating sources",
+    "text": "One source is an anecdote, two sources are a coincidence, three independent sources are a finding. In this video we show how to triangulate a claim across different kinds of sources: an article, a talk and a first-hand post. Independence matters more than volume; ten posts that all quote the same article are still one source. We also cover how to spot circular citations and why a source's date matters as much as its author. The exercise at the end takes a single claim and traces it back to its origin.",
+    "metadata": {"youtuber": "ResearchCraft", "date_posted": "2026-02-14", "views": 31200, "likes": 1450, "num_comments": 96, "duration": "09:51"}
+  },
+  "https://www.linkedin.com/pulse/desk-research-habits-researchcraft": {
+    "platform": "linkedin",
+    "title": "Desk research habits that save hours",
+    "text": "Desk research habits that save hours every week. Start with three different search queries, not one, and note which platform each result came from. Capture the claim, the source and the date in one line before you read further. Prefer primary sources and first-hand posts over summaries of summaries. Stop when three independent sources agree or when two disagree and you know why. Write the summary before you write the report; if you cannot summarise a source in two sentences, you have not understood it yet.",
+    "metadata": {"user_id": "researchcraft", "date_posted": "2026-03-02", "num_likes": 620, "num_comments": 27}
+  }
+}
