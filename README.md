@@ -1,8 +1,8 @@
-# multiplatform-deep-researcher
+# Multi-platform deep research
 
-A local, open-source "deep research" pipeline that searches **five platforms at once** —
-Instagram, LinkedIn, YouTube, X and the open web — reads every source with a
-platform-specific tool, and writes one cited markdown report.
+Search Instagram, LinkedIn, YouTube, X and the open web in parallel. The pipeline reads results with platform-specific tools and combines the sources into a single Markdown report with citations.
+
+[Run the project](#run-it) · [Code map](#code-map)
 
 It is built as a three-stage, multi-agent flow:
 
@@ -39,65 +39,37 @@ work happens: cloud LLMs, a local Ollama model, or no model at all.
 
 | File | Responsibility |
 | --- | --- |
-| `deep_researcher/__init__.py` | Package entry: exports the public API; never imports CrewAI. |
-| `deep_researcher/schemas.py` | Typed records shared by every stage: `SearchHit`, `URLBuckets`, `FetchedContent`, `SpecialistOutput`, `ResearchReport` (dataclasses with dict/JSON round-trips) and `pydantic_models()` for the CrewAI path. |
-| `deep_researcher/classify.py` | Deterministic URL rules: `canonical_url`, `dedupe_key`, `platform_for` (domain -> platform), `bucket_urls` (dedupe + cap, order preserved), `sanitize_buckets` (re-validates LLM output), `explain_drops`. |
-| `deep_researcher/summarize.py` | Stdlib extractive summariser: markdown cleaning, sentence splitting, query-overlap scoring, `select_sentences` / `summarize`, `extract_keywords` for themes. |
-| `deep_researcher/report.py` | Deterministic markdown report builder with the four required sections, numbered `[n]` citations, themes shared across sources, engagement / recency / coverage-gap insights. |
-| `deep_researcher/agents.py` | Framework-neutral agent personas (role / goal / backstory) and task prompts for the three stages, plus `REPORT_SECTIONS`. Reused by the CrewAI flow, unit-tested offline. |
-| `deep_researcher/tools.py` | The `WebTools` protocol mirroring the MCP tool names; `MockWebTools` (fixtures); `BrightDataWebTools` (live `@brightdata/mcp` over stdio via the `mcp` SDK, lazy); `bright_data_server_config`; payload parsers. |
-| `deep_researcher/pipeline.py` | Framework-free stages `discover` -> `research` -> `synthesize`, per-URL failure isolation, `run_pipeline` with progress callbacks and run statistics. |
-| `deep_researcher/config.py` | `Settings` from env / `.env` (tiny built-in parser), model defaults, `resolve_mode` (auto / offline / mcp / crewai) with explanations. |
-| `deep_researcher/research.py` | `run_deep_research()` — the single entry point that picks a runner (offline pipeline, live-tools pipeline or CrewAI flow). |
-| `deep_researcher/flow.py` | The CrewAI `Flow`: `collect_urls`, `dispatch_to_specialists`, `synthesize_response`; agents get MCP tools through `MCPServerAdapter`; LLM output is re-validated with `classify`; deterministic report fallback. Imports are guarded with an install hint. |
-| `deep_researcher/cli.py` | `python -m deep_researcher "query" [--offline] [--mode ...] [--out report.md] [--json result.json]`. |
-| `deep_researcher/__main__.py` | Makes `python -m deep_researcher` work. |
-| `app.py` | Streamlit chat UI: offline toggle, token field, progress status, report plus expanders for URL buckets and per-platform findings. |
-| `fixtures/search_results.json` | Synthetic search results for three sample topics (multi-agent AI workflows, solid-state batteries, four-day work week) plus a generic fallback; includes duplicates, landing pages and over-cap hits on purpose. |
-| `fixtures/contents.json` | Synthetic post / video / article contents keyed by URL, with platform-shaped metadata (likes, views, dates, handles). |
+| [`deep_researcher/__init__.py`](deep_researcher/__init__.py) | Package entry: exports the public API; never imports CrewAI. |
+| [`deep_researcher/schemas.py`](deep_researcher/schemas.py) | Typed records shared by every stage: `SearchHit`, `URLBuckets`, `FetchedContent`, `SpecialistOutput`, `ResearchReport` (dataclasses with dict/JSON round-trips) and `pydantic_models()` for the CrewAI path. |
+| [`deep_researcher/classify.py`](deep_researcher/classify.py) | Deterministic URL rules: `canonical_url`, `dedupe_key`, `platform_for` (domain -> platform), `bucket_urls` (dedupe + cap, order preserved), `sanitize_buckets` (re-validates LLM output), `explain_drops`. |
+| [`deep_researcher/summarize.py`](deep_researcher/summarize.py) | Stdlib extractive summariser: markdown cleaning, sentence splitting, query-overlap scoring, `select_sentences` / `summarize`, `extract_keywords` for themes. |
+| [`deep_researcher/report.py`](deep_researcher/report.py) | Deterministic markdown report builder with the four required sections, numbered `[n]` citations, themes shared across sources, engagement / recency / coverage-gap insights. |
+| [`deep_researcher/agents.py`](deep_researcher/agents.py) | Framework-neutral agent personas (role / goal / backstory) and task prompts for the three stages, plus `REPORT_SECTIONS`. Reused by the CrewAI flow, unit-tested offline. |
+| [`deep_researcher/tools.py`](deep_researcher/tools.py) | The `WebTools` protocol mirroring the MCP tool names; `MockWebTools` (fixtures); `BrightDataWebTools` (live `@brightdata/mcp` over stdio via the `mcp` SDK, lazy); `bright_data_server_config`; payload parsers. |
+| [`deep_researcher/pipeline.py`](deep_researcher/pipeline.py) | Framework-free stages `discover` -> `research` -> `synthesize`, per-URL failure isolation, `run_pipeline` with progress callbacks and run statistics. |
+| [`deep_researcher/config.py`](deep_researcher/config.py) | `Settings` from env / `.env` (tiny built-in parser), model defaults, `resolve_mode` (auto / offline / mcp / crewai) with explanations. |
+| [`deep_researcher/research.py`](deep_researcher/research.py) | `run_deep_research()` — the single entry point that picks a runner (offline pipeline, live-tools pipeline or CrewAI flow). |
+| [`deep_researcher/flow.py`](deep_researcher/flow.py) | The CrewAI `Flow`: `collect_urls`, `dispatch_to_specialists`, `synthesize_response`; agents get MCP tools through `MCPServerAdapter`; LLM output is re-validated with `classify`; deterministic report fallback. Imports are guarded with an install hint. |
+| [`deep_researcher/cli.py`](deep_researcher/cli.py) | `python -m deep_researcher "query" [--offline] [--mode ...] [--out report.md] [--json result.json]`. |
+| [`deep_researcher/__main__.py`](deep_researcher/__main__.py) | Makes `python -m deep_researcher` work. |
+| [`app.py`](app.py) | Streamlit chat UI: offline toggle, token field, progress status, report plus expanders for URL buckets and per-platform findings. |
+| [`fixtures/search_results.json`](fixtures/search_results.json) | Synthetic search results for three sample topics (multi-agent AI workflows, solid-state batteries, four-day work week) plus a generic fallback; includes duplicates, landing pages and over-cap hits on purpose. |
+| [`fixtures/contents.json`](fixtures/contents.json) | Synthetic post / video / article contents keyed by URL, with platform-shaped metadata (likes, views, dates, handles). |
 | `fixtures/pages/*.md` | The synthetic web articles referenced from `contents.json`. |
-| `tests/test_pipeline.py` | Classification rules, dedupe / cap, summariser, mock tools, full offline run (four sections + citations), schema round-trips, prompts, config, Bright Data helpers, CLI smoke tests. |
-| `tests/test_mcp_backend.py` | Runs `BrightDataWebTools` and the deterministic pipeline against a local fake MCP server over real stdio transport (skipped when `mcp` is not installed). |
-| `tests/test_flow_crewai.py` | Builds the CrewAI flow with fake settings and checks its helpers; optional slow end-to-end fallback check with `DEEP_RESEARCHER_E2E=1` (skipped when CrewAI is not installed). |
-| `tests/fake_mcp_server.py` | The fake MCP server: same six tool names as Bright Data, serving the fixtures. |
-| `conftest.py` | Makes the package importable under pytest and strips live credentials so tests stay offline. |
-| `requirements.txt` / `requirements-real.txt` | Core (nothing beyond the stdlib; pytest for tests) / optional real-mode stack. |
-| `.env.example` | Placeholder environment variables for the real path. |
-| `.gitignore` / `LICENSE` | Keeps `.env`, caches and generated reports out of git / MIT license. |
+| [`tests/test_pipeline.py`](tests/test_pipeline.py) | Classification rules, dedupe / cap, summariser, mock tools, full offline run (four sections + citations), schema round-trips, prompts, config, Bright Data helpers, CLI smoke tests. |
+| [`tests/test_mcp_backend.py`](tests/test_mcp_backend.py) | Runs `BrightDataWebTools` and the deterministic pipeline against a local fake MCP server over real stdio transport (skipped when `mcp` is not installed). |
+| [`tests/test_flow_crewai.py`](tests/test_flow_crewai.py) | Builds the CrewAI flow with fake settings and checks its helpers; optional slow end-to-end fallback check with `DEEP_RESEARCHER_E2E=1` (skipped when CrewAI is not installed). |
+| [`tests/fake_mcp_server.py`](tests/fake_mcp_server.py) | The fake MCP server: same six tool names as Bright Data, serving the fixtures. |
+| [`conftest.py`](conftest.py) | Makes the package importable under pytest and strips live credentials so tests stay offline. |
+| [`requirements.txt`](requirements.txt) / `requirements-real.txt` | Core (nothing beyond the stdlib; pytest for tests) / optional real-mode stack. |
+| [`.env.example`](.env.example) | Placeholder environment variables for the real path. |
+| [`.gitignore`](.gitignore) / `LICENSE` | Keeps `.env`, caches and generated reports out of git / MIT license. |
 
 All fixture sites, handles, people, numbers and quotes are fictional.
 
 ## How the pieces fit together
 
-```mermaid
-flowchart LR
-    Q(["query"]) --> D
-
-    subgraph stages ["Three stages - shared logic"]
-        D["1. discover<br/>search + bucket by platform<br/>classify.bucket_urls"] --> R["2. research<br/>one specialist per bucket<br/>SpecialistOutput per URL"]
-        R --> S["3. synthesize<br/>markdown report<br/>4 sections + citations"]
-    end
-
-    subgraph runners ["Runners"]
-        OFF["Offline runner<br/>pipeline.run_pipeline<br/>extractive summariser + report.build_report"]
-        CREW["CrewAI runner<br/>flow.DeepResearchFlow<br/>Agents + Tasks, 3 LLMs"]
-    end
-
-    subgraph backends ["Tool backends - same tool names"]
-        MOCK[("MockWebTools<br/>fixtures/")]
-        BD[["BrightDataWebTools / MCPServerAdapter<br/>npx @brightdata/mcp<br/>search_engine, web_data_*, scrape_as_markdown"]]
-    end
-
-    OFF -. "runs" .-> stages
-    CREW -. "runs" .-> stages
-    OFF --> MOCK
-    OFF -- "--mode mcp" --> BD
-    CREW --> BD
-    CREW --> LLM["search LLM · specialist LLM · response LLM via Ollama"]
-    S --> REP(["ResearchReport<br/>buckets + findings + markdown"])
-    REP --> CLI["python -m deep_researcher"]
-    REP --> UI["streamlit run app.py"]
-```
+![Multi-platform deep research · Architecture and data flow](docs/architecture.svg)
 
 - The **stage contracts** (`URLBuckets` in, `SpecialistOutput` list out, markdown out) are
   identical for both runners, so the UI and CLI do not care which one produced the result.
